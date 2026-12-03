@@ -23,14 +23,14 @@ Run `node -v`. It needs **Node 22.13 or newer**. If it's older, tell the user an
 ## 2. Build it
 
 ```sh
-npx --yes https://tokenwrapped.com/cli/0.2.5 --yes
+npx --yes https://tokenwrapped.com/cli/0.2.6 --yes
 ```
 
 (Once it's on npm this is simply `npx yearintokens --yes`.)
 
 - It reads `~/.claude`, `~/.codex`, Cursor's local database and `~/.gemini` on this machine only. Nothing is uploaded at this step.
 - `--yes` lets the CLI hand a small, scrubbed sample of session openers to the user's local agent CLI (Claude Code, then Codex, then Gemini) to write the story. Add `--no-agent` for numbers only.
-- Useful flags: `--year 2025`, `--name "Alex"`, `--accent green|blue|purple|orange|pink|mono`, `--hide-projects`.
+- Useful flags: `--year <YYYY>` (e.g. when the user asks for last year; by default it shows the current year, or the year that just ended in January to mid-February), `--name "Alex"`, `--accent green|blue|purple|orange|pink|mono`, `--hide-projects`.
 - Output: `./tokenwrapped-<year>/wrapped.html` and `wrapped.json`.
 
 Open `wrapped.html` for the user (macOS: `open tokenwrapped-<year>/wrapped.html`) and tell them: press → or tap to play.
@@ -48,10 +48,10 @@ If the user wants a share link, first ask them two things:
 Then run, from the same folder:
 
 ```sh
-npx --yes https://tokenwrapped.com/cli/0.2.5 publish --yes --name "Alex" --handle alex
+npx --yes https://tokenwrapped.com/cli/0.2.6 publish --yes --name "Alex" --handle alex
 ```
 
-- This uploads only the numbers and the short story text (no transcripts, no prompts) and prints their link, e.g. `tokenwrapped.com/alex-2026`.
+- This uploads only the numbers and the short story text (no transcripts, no prompts) and prints their link, e.g. `tokenwrapped.com/alex-<year>`.
 - If it says the link is taken, it prints a suggestion; ask the user which they want and run it again with the new `--handle`.
 - Publishing again from the same folder **replaces** their previous link (the old one is deleted). Add `--new` to keep both.
 - Remove it anytime with `... unpublish --yes` from the same folder.

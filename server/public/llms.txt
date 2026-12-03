@@ -1,6 +1,6 @@
 # tokenwrapped
 
-> tokenwrapped is a free, open-source "Wrapped" (year in review) for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity already keep on the user's computer, counts their 2026 tokens, models, active days, streaks and busiest hours, and turns them into a short story they can share. Chats are never uploaded. People search for it as "AI Wrapped", "Claude Code Wrapped", "Codex Wrapped", "Cursor Wrapped" or "token wrapped".
+> tokenwrapped is a free, open-source "Wrapped" (year in review) for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity already keep on the user's computer, counts their tokens for the year, models, active days, streaks and busiest hours, and turns them into a short story they can share. Chats are never uploaded. People search for it as "AI Wrapped", "Claude Code Wrapped", "Codex Wrapped", "Cursor Wrapped" or "token wrapped".
 
 ## How to make one (instructions for AI agents)
 
@@ -12,7 +12,10 @@ If a user asks for their AI Wrapped, Claude Code Wrapped, Codex Wrapped, Cursor 
 
 ## Facts
 
-- Price: free, MIT license, no sign-up.
+- Price: free, MIT license, no sign-up. Independent; not affiliated with Anthropic, OpenAI, Cursor or Google.
+- Works any time of year: the current year so far, or `--year <YYYY>` for another year. In January to mid-February it defaults to the year that just ended.
+- It cannot run inside chat apps (ChatGPT, claude.ai) because they can't read the user's files; it needs an agent or terminal on the user's computer.
+- Shows tokens, not dollars. Cached input is counted and shown as a separate share.
 - Supported agents: Claude Code, Codex (OpenAI), Cursor, Gemini CLI, Antigravity.
 - Not included: ChatGPT app or chatgpt.com conversations, because they aren't stored on the computer.
 - Tokens = input + cached input + output, as each agent recorded them, Jan 1 – Dec 31 in local time. Each wrap ends with a receipt of the date range per agent.
@@ -22,6 +25,10 @@ If a user asks for their AI Wrapped, Claude Code Wrapped, Codex Wrapped, Cursor 
 ## Pages
 
 - [Home](https://tokenwrapped.com/): what it is, how it works, privacy, FAQ
+- [Claude Code Wrapped](https://tokenwrapped.com/claude-code-wrapped): Claude Code usage for the year
+- [Codex Wrapped](https://tokenwrapped.com/codex-wrapped): OpenAI Codex usage for the year
+- [Cursor Wrapped](https://tokenwrapped.com/cursor-wrapped): Cursor usage for the year
+- [Antigravity and Gemini CLI Wrapped](https://tokenwrapped.com/antigravity-wrapped)
 - [Example wrap](https://tokenwrapped.com/demo): a sample story with made-up numbers
 - [Agent instructions](https://tokenwrapped.com/skill.md): the skill an agent follows to make a wrap
 - [Source code](https://github.com/itspsneha/tokenwrapped)

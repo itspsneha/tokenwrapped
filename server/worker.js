@@ -7,17 +7,22 @@
 // We never accept or host user HTML: only validated JSON, rendered via textContent, under a strict CSP.
 import TEMPLATE from "../template/wrapped.html";
 import LANDING from "../template/landing.html";
+import FAQ from "../template/faq.json";
+import JSONLD from "../template/jsonld.json";
+import PAGES from "../template/pages.json";
+import BUILD from "./build-info.json";            // written by scripts/release.sh
+import { wrapYear } from "../src/period.js";
 import { sanitizePayload } from "../src/validate.js";
 import { safeJSON } from "../src/render-core.js";
 import { demoPayload } from "../src/demo.js";
 import { analyticsSnippet, proxyIngest, serverEvent } from "./analytics.js";
 
 const MAX_BODY = 200_000;
-const CLI_VERSION = "0.2.5";                       // bump together with package.json
-const SITE_UPDATED = "2026-12-03";                // landing "updated" date, sitemap lastmod
+const CLI_VERSION = BUILD.version;                 // set from package.json by scripts/release.sh
+const SITE_UPDATED = BUILD.date;                   // release date: landing "updated" line, sitemap lastmod
 const CLI_TARBALL = (v) => `yearintokens-${v}.tgz`;
 const SLUG = /^[a-z0-9-]{4,60}$/;
-const RESERVED = new Set(["llms", "sitemap", "faq", "api", "demo", "about", "privacy", "admin", "www", "static", "assets", "favicon.ico", "robots.txt", "cli", "skill"]);
+const RESERVED = new Set(["llms", "sitemap", "faq", "claude-code-wrapped", "codex-wrapped", "cursor-wrapped", "antigravity-wrapped", "api", "demo", "about", "privacy", "admin", "www", "static", "assets", "favicon.ico", "robots.txt", "cli", "skill"]);
 
 const csp = (frameAncestors) => [
   "default-src 'none'",
@@ -34,11 +39,60 @@ const SEC = { "x-content-type-options": "nosniff", "referrer-policy": "no-referr
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...SEC } });
 const html = (body, { cache = "public, max-age=300", frame = "'self'" } = {}) =>
   new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": csp(frame), "cache-control": cache, ...SEC } });
-const story = (payload, origin, slug) => noindex(slug !== "demo", html(TEMPLATE.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet(slug === "demo" ? "demo" : "wrap")).replace("__TW_DATA__", () => safeJSON({ ...payload, url: `${origin}/${slug}` }))));
+const story = (payload, origin, slug) => noindex(slug !== "demo", html(shareMeta(TEMPLATE, payload, `${origin}/${slug}`)
+  .replace("<!--TW_ANALYTICS-->", () => analyticsSnippet(slug === "demo" ? "demo" : "wrap")).replace("__TW_DATA__", () => safeJSON({ ...payload, url: `${origin}/${slug}` }))));
+// Preview card when a wrap link is posted on X, LinkedIn, WhatsApp...: "Alex's 2026 in tokens", "5.3B tokens · Codex · The Midnight Refactorer"
+const shortNum = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n || 0));
+function shareMeta(page, p, link) {
+  const s = p.stats || {};
+  const title = `${s.name ? `${s.name}’s` : "My"} ${s.year || ""} in tokens · tokenwrapped`.replace(/\s+/g, " ");
+  const bits = [s.totals?.tokens ? `${shortNum(s.totals.tokens)} tokens` : null, s.sources?.[0]?.label, s.models?.[0]?.label, p.insights?.persona?.title].filter(Boolean);
+  const desc = `${bits.join(" · ")}. Make yours in a minute with Claude Code, Codex or Cursor.`;
+  return page.replace("<title>tokenwrapped</title>", () => `<title>${esc(title)}</title>`)
+    .replace('<meta property="og:title" content="tokenwrapped">', () => `<meta property="og:title" content="${esc(title)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(link)}">
+<meta property="og:image" content="https://tokenwrapped.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokenwrapped.com/img/og.png">`);
+}
 const noindex = (on, res) => { if (on) res.headers.set("x-robots-tag", "noindex, noarchive"); return res; };
-const LANDING_PAGE = LANDING.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet("landing"))
-  .replaceAll("__VERSION__", CLI_VERSION).replaceAll("__DATE__", SITE_UPDATED)
-  .replace("__DATEH__", new Date(SITE_UPDATED + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }));
+// Homepage and the per-agent pages (/claude-code-wrapped ...) share landing.html. Questions live in template/faq.json
+// and template/pages.json and are rendered twice, as visible HTML and as FAQPage JSON-LD, so the two never drift.
+// "{year}" in the copy is the wrap year (see src/period.js), so nothing needs editing on Jan 1.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const FAQ_BY_ID = Object.fromEntries(FAQ.faq.map((f) => [f.id, f]));
+const HOME = {
+  title: "tokenwrapped — AI Wrapped {year} for Claude Code, Codex and Cursor",
+  description: "Free, open-source Wrapped for AI coding agents: see your {year} tokens, top models, streaks and busiest hours from Claude Code, Codex, Cursor and Gemini CLI as a story you can share. Paste one prompt; nothing is uploaded.",
+  h1: "Your year with AI, <em>wrapped.</em>",
+  lede: "See how many tokens you used, which models you loved and when you did your best work, as a short story you can share.",
+};
+const pageCache = new Map();
+function renderPage(slug, year) {
+  const key = `${slug}:${year}`;
+  if (pageCache.has(key)) return pageCache.get(key);
+  const page = slug ? PAGES[slug] : HOME;
+  const fill = (t) => String(t).replaceAll("{year}", year).replaceAll("{prev}", year - 1);
+  const faq = slug ? [...page.faq, ...page.more.map((id) => FAQ_BY_ID[id])] : FAQ.faq;
+  let lastGroup = null;
+  const faqHtml = faq.map((f) => {
+    const g = !slug && f.group !== lastGroup ? `      <p class="fgroup">${esc((lastGroup = f.group))}</p>\n` : "";
+    return `${g}      <h3>${esc(fill(f.q))}</h3><p>${esc(fill(f.a))}</p>`;
+  }).join("\n");
+  const canonical = `https://tokenwrapped.com/${slug || ""}`;
+  const ld = JSON.stringify({ ...JSONLD, "@graph": [...JSONLD["@graph"],
+    { "@type": "FAQPage", url: canonical, mainEntity: faq.map((f) => ({ "@type": "Question", name: fill(f.q), acceptedAnswer: { "@type": "Answer", text: fill(f.a) } })) }] }).replace(/</g, "\\u003c");
+  const html = LANDING.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet("landing"))
+    .replace("__FAQ_HTML__", () => faqHtml).replace("__JSONLD__", () => ld)
+    .replaceAll("__TITLE__", () => esc(fill(page.title))).replaceAll("__DESC__", () => esc(fill(page.description)))
+    .replaceAll("__CANONICAL__", canonical).replace("__H1__", () => page.h1).replace("__LEDE__", () => esc(page.lede))
+    .replaceAll("__YEAR__", String(year)).replaceAll("__VERSION__", CLI_VERSION).replaceAll("__DATE__", SITE_UPDATED)
+    .replace("__DATEH__", new Date(SITE_UPDATED + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }));
+  pageCache.set(key, html);
+  return html;
+}
 
 // Search engines and AI assistants may read the public pages. Personal wraps (/<name>-2026) are reachable by
 // link but carry noindex, and training crawlers only get the public pages.
@@ -63,7 +117,7 @@ Sitemap: https://tokenwrapped.com/sitemap.xml
 `;
 const SITEMAP = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["/", "/demo", "/skill.md", "/llms.txt"].map((p) => `  <url><loc>https://tokenwrapped.com${p}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("\n")}
+${["/", ...Object.keys(PAGES).map((p) => `/${p}`), "/demo", "/skill.md", "/llms.txt"].map((p) => `  <url><loc>https://tokenwrapped.com${p}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 
@@ -156,12 +210,13 @@ export default {
         const md = await env.ASSETS.fetch(new Request(`${url.origin}/llms.txt`));
         return new Response(md.body, { headers: { "content-type": "text/markdown; charset=utf-8", "vary": "accept", ...SEC } });
       }
-      const res = html(LANDING_PAGE, { frame: "'none'" });
+      const res = html(renderPage("", wrapYear()), { frame: "'none'" });
       res.headers.set("link", '</llms.txt>; rel="alternate"; type="text/markdown"');
       res.headers.set("vary", "accept");
       return res;
     }
-    if (pathname === "/demo") return story(demoPayload(), url.origin, "demo");
+    if (pathname === "/demo") return story(demoPayload(wrapYear()), url.origin, "demo");
+    if (Object.hasOwn(PAGES, pathname.slice(1))) return html(renderPage(pathname.slice(1), wrapYear()), { frame: "'none'" });
     if (pathname === "/privacy") return Response.redirect(`${url.origin}/#privacy`, 302);
     // the CLI, without npm: `npx https://tokenwrapped.com/cli`
     // /cli = latest; /cli/<version> = that exact version (a new URL per release, so npx never reuses a stale copy)

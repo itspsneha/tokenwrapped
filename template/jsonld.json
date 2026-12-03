@@ -1,0 +1,53 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tokenwrapped.com/#org",
+      "name": "tokenwrapped",
+      "url": "https://tokenwrapped.com/",
+      "logo": "https://tokenwrapped.com/img/og.png",
+      "sameAs": [
+        "https://github.com/itspsneha/tokenwrapped"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tokenwrapped.com/#site",
+      "name": "tokenwrapped",
+      "url": "https://tokenwrapped.com/",
+      "publisher": {
+        "@id": "https://tokenwrapped.com/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "tokenwrapped",
+      "alternateName": [
+        "AI Wrapped",
+        "Claude Code Wrapped",
+        "Codex Wrapped",
+        "Cursor Wrapped",
+        "Token Wrapped"
+      ],
+      "description": "A free, open-source year-in-review for AI coding agents: total tokens, models, streaks and busiest hours from Claude Code, Codex, Cursor, Gemini CLI and Antigravity, as a shareable story.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "url": "https://tokenwrapped.com/",
+      "downloadUrl": "https://tokenwrapped.com/cli",
+      "softwareVersion": "__VERSION__",
+      "dateModified": "__DATE__",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://tokenwrapped.com/#org"
+      },
+      "image": "https://tokenwrapped.com/img/og.png"
+    }
+  ]
+}

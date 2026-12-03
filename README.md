@@ -13,7 +13,7 @@ As a Claude Code skill: `curl -fsSL https://tokenwrapped.com/skill.md --create-d
 
 (Coming to npm as `npx yearintokens`.)
 
-Options: `--year 2025`, `--name "Alex"`, `--accent green|blue|purple|orange|pink|mono`, `--agent claude|codex|gemini`, `--no-agent`, `--hide-projects`, `--demo`.
+Options: `--year <YYYY>` (default: this year, or last year in January to mid-February), `--name "Alex"`, `--accent green|blue|purple|orange|pink|mono`, `--agent claude|codex|gemini`, `--no-agent`, `--hide-projects`, `--demo`.
 
 Needs Node 22.13 or newer. No dependencies. Works on phones and desktop: the story switches to a 16:9 two-column layout on wide screens.
 

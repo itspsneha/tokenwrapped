@@ -1,0 +1,47 @@
+{
+  "claude-code-wrapped": {
+    "title": "Claude Code Wrapped {year}: your year in tokens",
+    "description": "Free, open-source Claude Code Wrapped: see your {year} Claude Code tokens, models, streaks and busiest hours from the logs on your computer, as a story you can share. Nothing is uploaded. Not affiliated with Anthropic.",
+    "h1": "Your Claude Code year, <em>wrapped.</em>",
+    "lede": "How many tokens you used in Claude Code, which Claude models did the work and when you coded most, as a short story you can share.",
+    "faq": [
+      { "q": "How many tokens did I use in Claude Code this year?", "a": "Paste “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” into Claude Code. It reads the transcripts in ~/.claude/projects and shows your total for {year}: input, cached input and output, per model and per month." },
+      { "q": "Is there an official Claude Code Wrapped?", "a": "tokenwrapped is an independent, unofficial project. Recaps inside the Claude app cover conversations in the app; tokenwrapped reads Claude Code’s own logs on your computer, and adds Codex, Cursor, Gemini CLI and Antigravity if you use them." },
+      { "q": "Can I install it as a Claude Code skill?", "a": "Yes. Run curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md, then type /tokenwrapped in Claude Code." }
+    ],
+    "more": ["short", "big", "upload", "public", "year", "free"]
+  },
+  "codex-wrapped": {
+    "title": "Codex Wrapped {year}: your year in tokens",
+    "description": "Free, open-source Codex Wrapped: see your {year} OpenAI Codex tokens, GPT models, streaks and busiest hours from the logs on your computer, as a story you can share. Nothing is uploaded. Not affiliated with OpenAI.",
+    "h1": "Your Codex year, <em>wrapped.</em>",
+    "lede": "How many tokens you used in OpenAI Codex, which GPT models did the work and when you coded most, as a short story you can share.",
+    "faq": [
+      { "q": "How do I see my total Codex token usage for the year?", "a": "Paste “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” into Codex. It reads Codex’s session files and its saved per-conversation totals in ~/.codex, and shows your {year} total by model and month." },
+      { "q": "Does Codex Wrapped include my ChatGPT chats?", "a": "No. It covers the Codex CLI and app. ChatGPT conversations are not stored on your computer, so they are not included." }
+    ],
+    "more": ["codexold", "big", "upload", "public", "year", "free"]
+  },
+  "cursor-wrapped": {
+    "title": "Cursor Wrapped {year}: your year in tokens",
+    "description": "Free, open-source Cursor Wrapped: see your {year} Cursor prompts, tokens, models and busiest hours from the database on your computer, as a story you can share. Nothing is uploaded. Not affiliated with Cursor.",
+    "h1": "Your Cursor year, <em>wrapped.</em>",
+    "lede": "Your Cursor prompts, tokens, models and late nights, together with any other agents you use, as a short story you can share.",
+    "faq": [
+      { "q": "How many tokens have I used in Cursor?", "a": "Paste “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” into Cursor’s agent. It reads Cursor’s local database (state.vscdb) read-only and counts your {year} prompts and the token counts Cursor saved there." },
+      { "q": "Why are some of my Cursor months missing tokens?", "a": "Recent Cursor versions don’t always save token counts on your computer. Those chats still count as prompts and active days, and the receipt at the end says from which date token counts stop." },
+      { "q": "Is this Cursor’s official Year in Code?", "a": "No. tokenwrapped is independent and not affiliated with Cursor. It also adds Claude Code, Codex, Gemini CLI and Antigravity into the same story." }
+    ],
+    "more": ["upload", "public", "bill", "year", "free"]
+  },
+  "antigravity-wrapped": {
+    "title": "Antigravity and Gemini CLI Wrapped {year}",
+    "description": "Free, open-source Wrapped for Google Antigravity and Gemini CLI: see your {year} tokens, Gemini models and busiest hours from the logs on your computer, as a story you can share. Not affiliated with Google.",
+    "h1": "Your Gemini year, <em>wrapped.</em>",
+    "lede": "Your Antigravity and Gemini CLI history, tokens and models, together with any other agents you use, as a short story you can share.",
+    "faq": [
+      { "q": "Does it work with Antigravity and Gemini CLI?", "a": "Yes. It reads the history both keep in ~/.gemini on your computer, including models and token counts, and adds them to your {year} wrap." }
+    ],
+    "more": ["agents", "upload", "public", "year", "free"]
+  }
+}

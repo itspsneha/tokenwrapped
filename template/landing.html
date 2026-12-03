@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tokenwrapped — AI Wrapped 2026 for Claude Code, Codex and Cursor</title>
-<meta name="description" content="Free, open-source Wrapped for AI coding agents: see your 2026 tokens, top models, streaks and busiest hours from Claude Code, Codex, Cursor and Gemini CLI as a story you can share. Paste one prompt; nothing is uploaded.">
-<link rel="canonical" href="https://tokenwrapped.com/">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__CANONICAL__">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="tokenwrapped for AI agents">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tokenwrapped.com/#org", "name": "tokenwrapped", "url": "https://tokenwrapped.com/", "logo": "https://tokenwrapped.com/img/og.png", "sameAs": ["https://github.com/itspsneha/tokenwrapped"]}, {"@type": "WebSite", "@id": "https://tokenwrapped.com/#site", "name": "tokenwrapped", "url": "https://tokenwrapped.com/", "publisher": {"@id": "https://tokenwrapped.com/#org"}}, {"@type": "SoftwareApplication", "name": "tokenwrapped", "alternateName": ["AI Wrapped", "Claude Code Wrapped", "Codex Wrapped", "Cursor Wrapped", "Token Wrapped"], "description": "A free, open-source year-in-review for AI coding agents: total tokens, models, streaks and busiest hours from Claude Code, Codex, Cursor, Gemini CLI and Antigravity, as a shareable story.", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://tokenwrapped.com/", "downloadUrl": "https://tokenwrapped.com/cli", "softwareVersion": "__VERSION__", "dateModified": "__DATE__", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://tokenwrapped.com/#org"}, "image": "https://tokenwrapped.com/img/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is tokenwrapped?", "acceptedAnswer": {"@type": "Answer", "text": "tokenwrapped is a free, open-source “Wrapped” for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity already keep on your computer, counts your 2026 tokens, models, active days, streaks and busiest hours, and turns them into a short story you can share. It takes about a minute."}}, {"@type": "Question", "name": "Is there a Claude Code Wrapped, Codex Wrapped or Cursor Wrapped?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: tokenwrapped covers all of them in one wrap. It shows your total tokens across Claude Code, Codex, Cursor, Gemini CLI and Antigravity, which agent you used most, and which models (Claude, GPT, Gemini and others) did the work."}}, {"@type": "Question", "name": "Does it include my ChatGPT chats?", "acceptedAnswer": {"@type": "Answer", "text": "It includes Codex, OpenAI’s coding agent, and the GPT models you used in it. Conversations in the ChatGPT app or on chatgpt.com are not stored on your computer, so they are not part of your wrap."}}, {"@type": "Question", "name": "How do I make my AI Wrapped?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the prompt “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” and paste it into Claude Code, Codex or Cursor. Your agent runs the tool and writes your story. From a terminal, run npx https://tokenwrapped.com/cli instead. You need Node 22 or newer."}}, {"@type": "Question", "name": "Does tokenwrapped upload my chats?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your history is read and counted on your computer and is never uploaded. Only if you choose to publish does a link go up, and it holds just the numbers and a few sentences of your story."}}, {"@type": "Question", "name": "How are the tokens counted?", "acceptedAnswer": {"@type": "Answer", "text": "The year runs from January 1 to December 31 in your local time zone. Tokens are input plus cached input plus output, exactly as each agent recorded them. Every wrap ends with a receipt that lists each agent’s date range and how it was counted."}}, {"@type": "Question", "name": "Is tokenwrapped free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free and open source under the MIT license, with no sign-up. The story is written by the AI agent you already use."}}, {"@type": "Question", "name": "How do I delete my shared link?", "acceptedAnswer": {"@type": "Answer", "text": "Ask your agent to unpublish your tokenwrapped, or run npx https://tokenwrapped.com/cli unpublish on the computer you published from. The link stops working right away."}}]}]}</script>
-<meta property="og:title" content="tokenwrapped — your year with AI, wrapped">
-<meta property="og:description" content="Paste one prompt into your AI agent and get your year in tokens: models, agents, streaks and late nights, as a story you can share.">
-<meta property="og:url" content="https://tokenwrapped.com">
+<script type="application/ld+json">__JSONLD__</script>
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__CANONICAL__">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://tokenwrapped.com/img/og.png">
 <meta name="twitter:image" content="https://tokenwrapped.com/img/og.png">
@@ -100,6 +100,9 @@ details+details{margin-top:10px}
 .faq{max-width:720px;margin:24px auto 0;display:grid;gap:6px}
 .faq h3{font:600 16px/1.4 var(--sans);margin:18px 0 4px}
 .faq p{margin:0;color:var(--muted);font-size:15px}
+.faq .fgroup{margin:26px 0 0;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.faq .fgroup:first-child{margin-top:0}
+.agents a{color:inherit;text-decoration:none}.agents a:hover b{text-decoration:underline}
 .updated{color:var(--faint)}
 summary{cursor:pointer;list-style:none;padding:16px 20px;font:600 15px/1.4 var(--sans);display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
@@ -142,9 +145,9 @@ footer a{color:var(--ink);text-decoration:none}
 
 <main class="wrap">
   <div class="hero">
-    <div class="badge"><span>2026</span> Spotify Wrapped, but for your AI agents</div>
-    <h1>Your year with AI, <em>wrapped.</em></h1>
-    <p class="lede">See how many tokens you used, which models you loved and when you did your best work, as a short story you can share.</p>
+    <div class="badge"><span>__YEAR__</span> Spotify Wrapped, but for your AI agents</div>
+    <h1>__H1__</h1>
+    <p class="lede">__LEDE__</p>
 
     <div class="try">
       <div class="steps3"><span><b>1</b>Copy this prompt</span><span><b>2</b>Paste it into Claude Code, Codex or Cursor</span><span><b>3</b>Watch your year</span></div>
@@ -169,12 +172,12 @@ footer a{color:var(--ink);text-decoration:none}
     <div class="how">
       <div class="card"><span class="n">1</span><h3>Your agent reads your history</h3><p>AI coding agents already keep a log of your chats on your computer. tokenwrapped counts what's in them, right there.</p></div>
       <div class="card"><span class="n">2</span><h3>It writes your story</h3><p>Your own agent turns the numbers into a short story: your themes, your busiest day, your AI personality.</p></div>
-      <div class="card"><span class="n">3</span><h3>Share it if you want</h3><p>You see everything first. Ask your agent to publish and you get a link like tokenwrapped.com/alex-2026.</p></div>
+      <div class="card"><span class="n">3</span><h3>Share it if you want</h3><p>You see everything first. Ask your agent to publish and you get a link like tokenwrapped.com/alex-__YEAR__.</p></div>
     </div>
     <div class="inside">
       <span>Total tokens</span><span>Contribution calendar</span><span>Biggest day</span><span>Top models</span><span>Top agents</span><span>Night owl or early bird</span><span>Top projects</span><span>Your AI personality</span>
     </div>
-    <div class="agents">Works with <b>Claude Code</b> · <b>Codex</b> · <b>Cursor</b> · <b>Gemini CLI</b> · <b>Antigravity</b></div>
+    <div class="agents">Works with <a href="/claude-code-wrapped"><b>Claude Code</b></a> · <a href="/codex-wrapped"><b>Codex</b></a> · <a href="/cursor-wrapped"><b>Cursor</b></a> · <a href="/antigravity-wrapped"><b>Gemini CLI</b></a> · <a href="/antigravity-wrapped"><b>Antigravity</b></a></div>
   </section>
 
   <section id="privacy">
@@ -219,14 +222,7 @@ footer a{color:var(--ink);text-decoration:none}
     <h2>Questions</h2>
     <p class="sub">What people ask before they try it.</p>
     <div class="faq">
-      <h3>What is tokenwrapped?</h3><p>tokenwrapped is a free, open-source “Wrapped” for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity already keep on your computer, counts your 2026 tokens, models, active days, streaks and busiest hours, and turns them into a short story you can share. It takes about a minute.</p>
-      <h3>Is there a Claude Code Wrapped, Codex Wrapped or Cursor Wrapped?</h3><p>Yes: tokenwrapped covers all of them in one wrap. It shows your total tokens across Claude Code, Codex, Cursor, Gemini CLI and Antigravity, which agent you used most, and which models (Claude, GPT, Gemini and others) did the work.</p>
-      <h3>Does it include my ChatGPT chats?</h3><p>It includes Codex, OpenAI’s coding agent, and the GPT models you used in it. Conversations in the ChatGPT app or on chatgpt.com are not stored on your computer, so they are not part of your wrap.</p>
-      <h3>How do I make my AI Wrapped?</h3><p>Copy the prompt “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” and paste it into Claude Code, Codex or Cursor. Your agent runs the tool and writes your story. From a terminal, run npx https://tokenwrapped.com/cli instead. You need Node 22 or newer.</p>
-      <h3>Does tokenwrapped upload my chats?</h3><p>No. Your history is read and counted on your computer and is never uploaded. Only if you choose to publish does a link go up, and it holds just the numbers and a few sentences of your story.</p>
-      <h3>How are the tokens counted?</h3><p>The year runs from January 1 to December 31 in your local time zone. Tokens are input plus cached input plus output, exactly as each agent recorded them. Every wrap ends with a receipt that lists each agent’s date range and how it was counted.</p>
-      <h3>Is tokenwrapped free?</h3><p>Yes. It is free and open source under the MIT license, with no sign-up. The story is written by the AI agent you already use.</p>
-      <h3>How do I delete my shared link?</h3><p>Ask your agent to unpublish your tokenwrapped, or run npx https://tokenwrapped.com/cli unpublish on the computer you published from. The link stops working right away.</p>
+__FAQ_HTML__
     </div>
   </section>
 

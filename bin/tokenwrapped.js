@@ -14,6 +14,7 @@ import { demoPayload } from "../src/demo.js";
 import { publish, publishable, unpublish, API, toHandle } from "../src/publish.js";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
+import { wrapYear } from "../src/period.js";
 
 process.removeAllListeners("warning"); // node:sqlite experimental warning
 
@@ -54,7 +55,7 @@ const HELP = `
     ${CMD} unpublish       take it down
 
   ${bold("Options")}
-    --year 2026          which year (default: this year)
+    --year <YYYY>        which year (default: this year; in Jan to mid-Feb, last year)
     --name "Alex"        name on the cover
     --accent green       green | blue | purple | orange | pink | mono
     --agent claude|codex|gemini   which local agent writes the story (default: first found)
@@ -89,12 +90,13 @@ async function ask(q, def = true) {
   return a ? a.startsWith("y") : def;
 }
 
-const year = Number(opt.year) || new Date().getFullYear();
+const year = Number(opt.year) || wrapYear();   // Jan – mid Feb: the year that just ended
 const outDir = path.resolve(opt.out || `tokenwrapped-${year}`);
 const files = { json: path.join(outDir, "wrapped.json"), html: path.join(outDir, "wrapped.html"), receipt: path.join(outDir, ".published.json") };
 
 async function build() {
   console.log(`\n  ${bold("token")}${green(bold("wrapped"))} ${dim("· " + year)}\n`);
+  if (!opt.year && year < new Date().getFullYear()) console.log(dim(`  showing ${year}, the year that just ended. For ${year + 1} so far: --year ${year + 1}\n`));
   fs.mkdirSync(outDir, { recursive: true });
 
   if (opt.demo) {
