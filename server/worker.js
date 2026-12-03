@@ -14,9 +14,10 @@ import { analyticsSnippet, proxyIngest, serverEvent } from "./analytics.js";
 
 const MAX_BODY = 200_000;
 const CLI_VERSION = "0.2.5";                       // bump together with package.json
+const SITE_UPDATED = "2026-12-03";                // landing "updated" date, sitemap lastmod
 const CLI_TARBALL = (v) => `yearintokens-${v}.tgz`;
 const SLUG = /^[a-z0-9-]{4,60}$/;
-const RESERVED = new Set(["api", "demo", "about", "privacy", "admin", "www", "static", "assets", "favicon.ico", "robots.txt", "cli", "skill"]);
+const RESERVED = new Set(["llms", "sitemap", "faq", "api", "demo", "about", "privacy", "admin", "www", "static", "assets", "favicon.ico", "robots.txt", "cli", "skill"]);
 
 const csp = (frameAncestors) => [
   "default-src 'none'",
@@ -33,8 +34,38 @@ const SEC = { "x-content-type-options": "nosniff", "referrer-policy": "no-referr
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...SEC } });
 const html = (body, { cache = "public, max-age=300", frame = "'self'" } = {}) =>
   new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": csp(frame), "cache-control": cache, ...SEC } });
-const story = (payload, origin, slug) => html(TEMPLATE.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet(slug === "demo" ? "demo" : "wrap")).replace("__TW_DATA__", () => safeJSON({ ...payload, url: `${origin}/${slug}` })));
-const LANDING_PAGE = LANDING.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet("landing"));
+const story = (payload, origin, slug) => noindex(slug !== "demo", html(TEMPLATE.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet(slug === "demo" ? "demo" : "wrap")).replace("__TW_DATA__", () => safeJSON({ ...payload, url: `${origin}/${slug}` }))));
+const noindex = (on, res) => { if (on) res.headers.set("x-robots-tag", "noindex, noarchive"); return res; };
+const LANDING_PAGE = LANDING.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet("landing"))
+  .replaceAll("__VERSION__", CLI_VERSION).replaceAll("__DATE__", SITE_UPDATED)
+  .replace("__DATEH__", new Date(SITE_UPDATED + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }));
+
+// Search engines and AI assistants may read the public pages. Personal wraps (/<name>-2026) are reachable by
+// link but carry noindex, and training crawlers only get the public pages.
+const ROBOTS = `User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Allow: /$
+Allow: /demo
+Allow: /skill.md
+Allow: /llms.txt
+Allow: /img/
+Disallow: /
+
+Sitemap: https://tokenwrapped.com/sitemap.xml
+`;
+const SITEMAP = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["/", "/demo", "/skill.md", "/llms.txt"].map((p) => `  <url><loc>https://tokenwrapped.com${p}</loc><lastmod>${SITE_UPDATED}</lastmod></url>`).join("\n")}
+</urlset>
+`;
 
 async function sha256(s) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -119,7 +150,17 @@ export default {
     }
 
     if (req.method !== "GET" && req.method !== "HEAD") return json({ error: "method not allowed" }, 405);
-    if (pathname === "/") return html(LANDING_PAGE, { frame: "'none'" });
+    if (pathname === "/") {
+      // agents that ask for markdown get the llms.txt summary instead of the HTML page
+      if (/text\/markdown/.test(req.headers.get("accept") || "")) {
+        const md = await env.ASSETS.fetch(new Request(`${url.origin}/llms.txt`));
+        return new Response(md.body, { headers: { "content-type": "text/markdown; charset=utf-8", "vary": "accept", ...SEC } });
+      }
+      const res = html(LANDING_PAGE, { frame: "'none'" });
+      res.headers.set("link", '</llms.txt>; rel="alternate"; type="text/markdown"');
+      res.headers.set("vary", "accept");
+      return res;
+    }
     if (pathname === "/demo") return story(demoPayload(), url.origin, "demo");
     if (pathname === "/privacy") return Response.redirect(`${url.origin}/#privacy`, 302);
     // the CLI, without npm: `npx https://tokenwrapped.com/cli`
@@ -153,7 +194,13 @@ export default {
       } while (cursor);
       return json({ wraps_live: total, by_day: byDay, cli_version: CLI_VERSION });
     }
-    if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /$\nAllow: /demo\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
+    if (pathname === "/robots.txt") return new Response(ROBOTS, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    if (pathname === "/llms.txt") {
+      const res = await env.ASSETS.fetch(new Request(`${url.origin}/llms.txt`));
+      return new Response(res.body, { status: res.status, headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=3600", ...SEC } });
+    }
+    if (pathname === "/ba99edba3cf416a7a5afae543e6ca74f.txt") return new Response("ba99edba3cf416a7a5afae543e6ca74f", { headers: { "content-type": "text/plain" } });   // IndexNow key
+    if (pathname === "/sitemap.xml") return new Response(SITEMAP(), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 
     const slug = pathname.slice(1).replace(/\/$/, "");
     if (SLUG.test(slug) && !RESERVED.has(slug)) {

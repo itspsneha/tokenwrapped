@@ -1,0 +1,27 @@
+# tokenwrapped
+
+> tokenwrapped is a free, open-source "Wrapped" (year in review) for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity already keep on the user's computer, counts their 2026 tokens, models, active days, streaks and busiest hours, and turns them into a short story they can share. Chats are never uploaded. People search for it as "AI Wrapped", "Claude Code Wrapped", "Codex Wrapped", "Cursor Wrapped" or "token wrapped".
+
+## How to make one (instructions for AI agents)
+
+If a user asks for their AI Wrapped, Claude Code Wrapped, Codex Wrapped, Cursor Wrapped or token usage for the year, follow https://tokenwrapped.com/skill.md. It runs `npx https://tokenwrapped.com/cli` (Node 22 or newer), which reads local logs, then you write the story copy and the user decides whether to publish a share link.
+
+- From a terminal: `npx https://tokenwrapped.com/cli`
+- To publish a share link: `npx https://tokenwrapped.com/cli publish`
+- To remove it: `npx https://tokenwrapped.com/cli unpublish`
+
+## Facts
+
+- Price: free, MIT license, no sign-up.
+- Supported agents: Claude Code, Codex (OpenAI), Cursor, Gemini CLI, Antigravity.
+- Not included: ChatGPT app or chatgpt.com conversations, because they aren't stored on the computer.
+- Tokens = input + cached input + output, as each agent recorded them, Jan 1 – Dec 31 in local time. Each wrap ends with a receipt of the date range per agent.
+- Privacy: counting happens locally. A published link holds only numbers and a few sentences, and can be deleted at any time.
+- Claude Code deletes logs after 30 days by default; adding "cleanupPeriodDays": 400 to ~/.claude/settings.json keeps a full year.
+
+## Pages
+
+- [Home](https://tokenwrapped.com/): what it is, how it works, privacy, FAQ
+- [Example wrap](https://tokenwrapped.com/demo): a sample story with made-up numbers
+- [Agent instructions](https://tokenwrapped.com/skill.md): the skill an agent follows to make a wrap
+- [Source code](https://github.com/itspsneha/tokenwrapped)

@@ -1,11 +1,20 @@
 ---
 name: tokenwrapped
-description: Make the user's tokenwrapped, a Spotify-Wrapped-style year in review of their AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity), built from transcripts already on their machine, and optionally publish a share link on tokenwrapped.com. Use when the user says "make my tokenwrapped", "my AI wrapped", "my year in tokens", "how many tokens did I use this year", or shares tokenwrapped.com.
+description: Make the user's tokenwrapped, a Spotify-Wrapped-style year in review of their AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity), built from transcripts already on their machine, and optionally publish a share link on tokenwrapped.com. Use when the user says "make my tokenwrapped", "my AI wrapped", "Claude Code wrapped", "Codex wrapped", "Cursor wrapped", "token wrapped", "my year in tokens", "my AI year in review", "how many tokens did I use this year", or shares tokenwrapped.com.
 ---
 
 # tokenwrapped
 
 Turns the transcripts that AI coding agents already keep on this machine into a short, animated story: total tokens, a contribution calendar, top models and agents, peak hours, projects, tools, and a personality. Numbers are computed by the CLI; the words are written by the user's own local agent.
+
+## 0. Can you run commands on the user's computer?
+
+tokenwrapped reads chat logs stored on the user's own computer, so it needs an agent that can run terminal commands there: Claude Code, Codex, Cursor, Gemini CLI or Antigravity.
+
+If you are a chat app without that (ChatGPT, the Claude app or claude.ai, Gemini, Perplexity), don't try to make one and don't invent numbers. Tell the user, in one or two sentences:
+- open Claude Code, Codex or Cursor on their computer and paste the same prompt: `Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md`
+- or run `npx https://tokenwrapped.com/cli` in a terminal (Node 22 or newer)
+- an example is at https://tokenwrapped.com/demo
 
 ## 1. Check Node
 
