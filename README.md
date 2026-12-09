@@ -1,6 +1,6 @@
 # tokenwrapped
 
-Your year in tokens: a Wrapped for every AI agent you use. **[tokenwrapped.com](https://tokenwrapped.com)** · npm: [`yearintokens`](https://www.npmjs.com/package/yearintokens)
+Your year in tokens: a free, open-source Wrapped (year in review) for every AI coding agent you use: Claude Code, Codex, Cursor, Gemini CLI and Antigravity. Total tokens, top models, streaks and busiest hours, as a story you can share. **[tokenwrapped.com](https://tokenwrapped.com)** · [example](https://tokenwrapped.com/demo)
 
 ```sh
 npx https://tokenwrapped.com/cli            # scan local transcripts → your agent writes the story → wrapped.html
@@ -9,8 +9,7 @@ npx https://tokenwrapped.com/cli unpublish  # take it down
 ```
 
 Or tell any agent (Claude Code, Codex, Cursor): **"Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md"**.
-As a Claude Code skill: `curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md`, then `/tokenwrapped`.
-
+As a skill for Claude Code, Cursor, Codex and other agents: `npx skills add itspsneha/tokenwrapped`, then ask for your tokenwrapped (or type `/tokenwrapped` in Claude Code). Claude Code only, without npx: `curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md`.
 (Coming to npm as `npx yearintokens`.)
 
 Options: `--year <YYYY>` (default: this year, or last year in January to mid-February), `--name "Alex"`, `--accent green|blue|purple|orange|pink|mono`, `--agent claude|codex|gemini`, `--no-agent`, `--hide-projects`, `--demo`.

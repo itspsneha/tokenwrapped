@@ -67,7 +67,7 @@ const HOME = {
   title: "tokenwrapped — AI Wrapped {year} for Claude Code, Codex and Cursor",
   description: "Free, open-source Wrapped for AI coding agents: see your {year} tokens, top models, streaks and busiest hours from Claude Code, Codex, Cursor and Gemini CLI as a story you can share. Paste one prompt; nothing is uploaded.",
   h1: "Your year with AI, <em>wrapped.</em>",
-  lede: "See how many tokens you used, which models you loved and when you did your best work, as a short story you can share.",
+  lede: "tokenwrapped is a free, open-source Wrapped for Claude Code, Codex, Cursor, Gemini CLI and Antigravity: your {year} token total, top models, streaks and busiest hours, as a short story you can share in about a minute.",
 };
 const pageCache = new Map();
 function renderPage(slug, year) {
@@ -87,7 +87,7 @@ function renderPage(slug, year) {
   const html = LANDING.replace("<!--TW_ANALYTICS-->", () => analyticsSnippet("landing"))
     .replace("__FAQ_HTML__", () => faqHtml).replace("__JSONLD__", () => ld)
     .replaceAll("__TITLE__", () => esc(fill(page.title))).replaceAll("__DESC__", () => esc(fill(page.description)))
-    .replaceAll("__CANONICAL__", canonical).replace("__H1__", () => page.h1).replace("__LEDE__", () => esc(page.lede))
+    .replaceAll("__CANONICAL__", canonical).replace("__H1__", () => page.h1).replace("__LEDE__", () => esc(fill(page.lede)))
     .replaceAll("__YEAR__", String(year)).replaceAll("__VERSION__", CLI_VERSION).replaceAll("__DATE__", SITE_UPDATED)
     .replace("__DATEH__", new Date(SITE_UPDATED + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }));
   pageCache.set(key, html);
@@ -95,7 +95,7 @@ function renderPage(slug, year) {
 }
 
 // Search engines and AI assistants may read the public pages. Personal wraps (/<name>-2026) are reachable by
-// link but carry noindex, and training crawlers only get the public pages.
+// link but carry noindex, and training crawlers only get the public pages (home, /about, the per-agent pages...).
 const ROBOTS = `User-agent: *
 Content-Signal: search=yes, ai-input=yes
 Allow: /
@@ -107,6 +107,7 @@ User-agent: CCBot
 User-agent: meta-externalagent
 User-agent: Bytespider
 Allow: /$
+${Object.keys(PAGES).map((p) => `Allow: /${p}$`).join("\n")}
 Allow: /demo
 Allow: /skill.md
 Allow: /llms.txt

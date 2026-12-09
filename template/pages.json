@@ -7,7 +7,7 @@
     "faq": [
       { "q": "How many tokens did I use in Claude Code this year?", "a": "Paste “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” into Claude Code. It reads the transcripts in ~/.claude/projects and shows your total for {year}: input, cached input and output, per model and per month." },
       { "q": "Is there an official Claude Code Wrapped?", "a": "tokenwrapped is an independent, unofficial project. Recaps inside the Claude app cover conversations in the app; tokenwrapped reads Claude Code’s own logs on your computer, and adds Codex, Cursor, Gemini CLI and Antigravity if you use them." },
-      { "q": "Can I install it as a Claude Code skill?", "a": "Yes. Run curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md, then type /tokenwrapped in Claude Code." }
+      { "q": "Can I install it as a Claude Code skill?", "a": "Yes. Run npx skills add itspsneha/tokenwrapped, which also installs it for Cursor, Codex and other agents that support skills, or curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md for Claude Code only. Then type /tokenwrapped in Claude Code." }
     ],
     "more": ["short", "big", "upload", "public", "year", "free"]
   },
@@ -43,5 +43,18 @@
       { "q": "Does it work with Antigravity and Gemini CLI?", "a": "Yes. It reads the history both keep in ~/.gemini on your computer, including models and token counts, and adds them to your {year} wrap." }
     ],
     "more": ["agents", "upload", "public", "year", "free"]
+  },
+  "about": {
+    "title": "About tokenwrapped: the free AI Wrapped for coding agents",
+    "description": "What tokenwrapped is, who makes it, who it is for and how it differs from usage trackers like ccusage. A free, open-source {year} year in review for Claude Code, Codex, Cursor, Gemini CLI and Antigravity.",
+    "h1": "About <em>tokenwrapped.</em>",
+    "lede": "tokenwrapped is a free, open-source year in review for people who code with AI agents. It turns the logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity keep on your computer into a short story you can share.",
+    "faq": [
+      { "q": "Who makes tokenwrapped?", "a": "tokenwrapped is built and run by Sneha, an independent developer (itspsneha on GitHub). It is a free side project, not a company, and it is not affiliated with Anthropic, OpenAI, Cursor or Google. The full source code is public at github.com/itspsneha/tokenwrapped under the MIT license, and questions or takedown requests go to itspsneha@gmail.com." },
+      { "q": "Who is tokenwrapped for?", "a": "tokenwrapped is for developers and anyone else who works with AI coding agents and wants to see their {year} in numbers: total tokens, top models and agents, active days, streaks and busiest hours. It needs no account. Friends and teams compare by sharing their tokenwrapped.com links, since there is no leaderboard." },
+      { "q": "Where does tokenwrapped work?", "a": "tokenwrapped works in every country and costs nothing. The counting runs on your own computer with Node 22.13 or newer; it is built and tested on macOS and reads the same history folders on Linux and Windows. Shared links at tokenwrapped.com open in any browser, on phones and desktops." },
+      { "q": "How is tokenwrapped different from ccusage and other usage trackers?", "a": "Usage trackers such as ccusage show daily and monthly token and cost tables, mainly for Claude Code, and are best for watching spend. tokenwrapped is a once-a-year story instead: it puts Claude Code, Codex, Cursor, Gemini CLI and Antigravity into one wrap with a contribution calendar, top models and an AI personality written by your own agent, and it can publish a share link with a preview card. It shows tokens, not dollars." }
+    ],
+    "more": ["what", "agents", "upload", "free", "official", "needs"]
   }
 }

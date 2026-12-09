@@ -137,7 +137,8 @@ footer a{color:var(--ink);text-decoration:none}
   <a class="logo" href="/"><span class="mark"><i style="background:#9be9a8"></i><i style="background:#40c463"></i><i style="background:#30a14e"></i><i style="background:#216e39"></i></span><span>token<b>wrapped</b></span></a>
   <nav>
     <a href="/demo">See an example</a>
-    <a class="hide-sm" href="#privacy">Privacy</a>
+    <a class="hide-sm" href="/#privacy">Privacy</a>
+    <a class="hide-sm" href="/about">About</a>
     <a class="hide-sm" href="https://github.com/itspsneha/tokenwrapped" rel="noopener">GitHub</a>
     <button id="themeBtn" aria-label="Switch light or dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"/></svg></button>
   </nav>
@@ -184,9 +185,9 @@ footer a{color:var(--ink);text-decoration:none}
     <h2>Private by default</h2>
     <p class="sub">Your chats are yours. Here's exactly what happens.</p>
     <div class="privacy">
-      <div class="card"><h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Chats stay on your computer</h3><p>Your history is read and counted locally. It's never uploaded.</p></div>
-      <div class="card"><h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8s2.5-4.5 6-4.5S14 8 14 8s-2.5 4.5-6 4.5S2 8 2 8z"/><circle cx="8" cy="8" r="2"/></svg>You see it before anyone else</h3><p>Nothing is shared unless you say so. Sensitive topics and private project names are left out.</p></div>
-      <div class="card"><h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>Delete it anytime</h3><p>A shared link holds only numbers and a few sentences, and you can take it down whenever you like.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Does it upload my chats?</h3><p>No. tokenwrapped reads and counts your Claude Code, Codex and Cursor history on your own computer. Your chats, prompts and code are never uploaded.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8s2.5-4.5 6-4.5S14 8 14 8s-2.5 4.5-6 4.5S2 8 2 8z"/><circle cx="8" cy="8" r="2"/></svg>Who sees my wrap?</h3><p>Only you, until you say publish. Your agent shows you the story first and leaves out sensitive topics and private project names; <code>--hide-projects</code> removes them all.</p></div>
+      <div class="card"><h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>Can I delete a shared wrap?</h3><p>Yes, any time. Ask your agent to unpublish, or run <code>npx https://tokenwrapped.com/cli unpublish</code>, and your tokenwrapped.com link stops working right away. A shared wrap holds only your totals and a few sentences of story.</p></div>
     </div>
 
     <details>
@@ -202,10 +203,12 @@ footer a{color:var(--ink);text-decoration:none}
       </div>
     </details>
     <details>
-      <summary>For Claude Code: install it as a skill</summary>
+      <summary>Install it as a skill in Claude Code, Cursor or Codex</summary>
       <div class="dbody">
+        <div class="code"><code>npx skills add itspsneha/tokenwrapped</code><button class="mini" data-copy="npx skills add itspsneha/tokenwrapped">Copy</button></div>
+        <p>Then ask your agent for your tokenwrapped, or type <code>/tokenwrapped</code> in Claude Code. For Claude Code only, without npx:</p>
         <div class="code"><code>curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md</code><button class="mini" data-copy="curl -fsSL https://tokenwrapped.com/skill.md --create-dirs -o ~/.claude/skills/tokenwrapped/SKILL.md">Copy</button></div>
-        <p>Then type <code>/tokenwrapped</code> in Claude Code. <a href="/skill.md">Read the skill</a> first if you like.</p>
+        <p><a href="/skill.md">Read the skill</a> first if you like.</p>
       </div>
     </details>
     <details>
@@ -237,7 +240,7 @@ __FAQ_HTML__
 
 <footer><div class="wrap">
   <span>tokenwrapped · open source · MIT · <span class="updated">updated <time datetime="__DATE__">__DATEH__</time> · v__VERSION__</span></span>
-  <span><a href="/demo">example</a> · <a href="#faq">faq</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/itspsneha/tokenwrapped" rel="noopener">github</a> · <a href="mailto:itspsneha@gmail.com">contact</a></span>
+  <span><a href="/demo">example</a> · <a href="/about">about</a> · <a href="#faq">faq</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/itspsneha/tokenwrapped" rel="noopener">github</a> · <a href="mailto:itspsneha@gmail.com">contact</a></span>
 </div></footer>
 
 <script>
@@ -253,7 +256,7 @@ __FAQ_HTML__
   document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
     const what = btn.dataset.copy;
     if (/^Make my tokenwrapped/.test(what)) track("prompt_copied", { location: btn.closest(".final") ? "bottom" : "hero" });
-    else track("dev_command_copied", { what: what.startsWith("curl") ? "skill_install" : "npx" });
+    else track("dev_command_copied", { what: what.startsWith("curl") ? "skill_install" : what.startsWith("npx skills") ? "skill_install_npx" : "npx" });
     const label = btn.textContent;
     try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = label), 1800); } catch {}
   }));

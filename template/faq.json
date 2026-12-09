@@ -44,7 +44,7 @@
     { "id": "needs", "group": "Agents and setup", "q": "What do I need to run it?",
       "a": "Node 22 or newer and at least one of the supported agents on that computer. It is built and tested on macOS and reads the same history folders on Linux and Windows." },
     { "id": "machines", "group": "Agents and setup", "q": "Can I combine two computers?",
-      "a": "Not yet. Each wrap counts the computer it runs on. You can make one on each machine." },
+      "a": "Not yet. Each tokenwrapped counts only the computer it runs on, because it reads the Claude Code, Codex, Cursor, Gemini CLI and Antigravity logs stored on that machine and nothing is synced to a server. If you code on a laptop and a desktop, run it on each one and you get two wraps, each with its own total and receipt. To publish both, give each its own link, for example --handle alex-laptop and --handle alex-desktop. Your agents’ usage dashboards can show a bigger number than either wrap, because they count every device on your account." },
 
     { "id": "year", "group": "Any time of year", "q": "Can I make a wrap for {prev} or another year?",
       "a": "Yes: ask your agent for your {prev} tokenwrapped, or add --year {prev} in the terminal. It can only count logs your agents still keep, so older years are often partial." },
