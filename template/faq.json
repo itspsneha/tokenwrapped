@@ -31,7 +31,7 @@
     { "id": "bill", "group": "The numbers", "q": "Why is it different from my bill, ccusage or my usage dashboard?",
       "a": "tokenwrapped counts a calendar year from the logs still on your computer, while bills and dashboards cover billing periods and may include other devices. Logs an agent already deleted can’t be counted. It shows tokens, not dollars." },
     { "id": "cost", "group": "The numbers", "q": "Does it show how much I spent?",
-      "a": "No. It shows tokens, not money. Most people pay through a subscription, so a dollar figure from token counts would be a guess." },
+      "a": "No. tokenwrapped shows tokens, not dollars. Most people pay for Claude Code, Codex or Cursor through a monthly subscription, and cached input, which is usually most of the total, is billed at a fraction of the normal price, so a dollar figure worked out from token counts would be a guess. Your wrap does show the cached share separately, so you can see how much was new input and output. For spending, check your plan’s usage page or a cost tracker such as ccusage." },
     { "id": "short", "group": "The numbers", "q": "Why does my Claude Code year look short?",
       "a": "Claude Code deletes chat logs after 30 days unless you change a setting, and deleted days can’t be recovered. To keep a full year from now on, add \"cleanupPeriodDays\": 400 to ~/.claude/settings.json, or ask your agent to do it." },
     { "id": "codexold", "group": "The numbers", "q": "Are older Codex conversations counted?",

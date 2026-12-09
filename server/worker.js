@@ -233,6 +233,18 @@ export default {
       return new Response(res.body, { headers: { "content-type": "application/gzip", "cache-control": cv[1] ? "public, max-age=31536000, immutable" : "public, max-age=300", ...SEC } });
     }
     if (pathname === "/skill" || pathname === "/SKILL.md") return Response.redirect(`${url.origin}/skill.md`, 302);
+    // Agent Skills discovery (agentskills.io discovery 0.2.0): lets agents find the skill from the domain alone
+    if (pathname === "/.well-known/agent-skills/index.json") {
+      const md = await (await env.ASSETS.fetch(new Request(`${url.origin}/_skill.md`))).text();
+      const description = (md.match(/^description:\s*(.+)$/m) || [])[1] || "Make your tokenwrapped, a year in review of your AI coding agents.";
+      return json({ $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json", skills: [
+        { name: "tokenwrapped", type: "skill-md", description, url: "/.well-known/agent-skills/tokenwrapped/SKILL.md", digest: `sha256:${await sha256(md)}` }] });
+    }
+    if (pathname === "/.well-known/agent-skills/tokenwrapped/SKILL.md") {
+      const res = await env.ASSETS.fetch(new Request(`${url.origin}/_skill.md`));
+      if (req.method === "GET") serverEvent(ctx, "skill_fetched", { agent: /claude/i.test(req.headers.get("user-agent") || "") ? "claude" : "other", via: "well-known" });
+      return new Response(res.body, { status: res.status, headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=300", ...SEC } });
+    }
     if (pathname === "/skill.md") {
       const res = await env.ASSETS.fetch(new Request(`${url.origin}/_skill.md`));
       if (req.method === "GET") serverEvent(ctx, "skill_fetched", { agent: /claude/i.test(req.headers.get("user-agent") || "") ? "claude" : "other" });
