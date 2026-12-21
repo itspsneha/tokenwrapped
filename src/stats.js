@@ -3,7 +3,7 @@
 import { dayKey, normModel, prettyModel, providerOf, projectName, scrub } from "./util.js";
 
 const SOURCE_LABEL = {
-  "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", antigravity: "Antigravity",
+  "claude-code": "Claude Code", codex: "Codex", cursor: "Cursor", "gemini-cli": "Gemini CLI", antigravity: "Antigravity", opencode: "OpenCode",
 };
 
 export class Aggregator {
@@ -202,6 +202,7 @@ export class Aggregator {
         : "per message"),
       "gemini-cli": () => "per message",
       antigravity: (c) => (c.exact ? "per reply, from Antigravity's local database" : "conversations only; no token counts found"),
+      opencode: () => "per reply, from OpenCode's local database",
     };
     const out = [];
     for (const [src, c] of this.cov) {

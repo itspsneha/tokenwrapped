@@ -1,11 +1,11 @@
 {
   "faq": [
     { "id": "what", "group": "The basics", "q": "What is tokenwrapped?",
-      "a": "tokenwrapped is a free, open-source “Wrapped” for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI and Antigravity already keep on your computer, counts your {year} tokens, models, active days, streaks and busiest hours, and turns them into a short story you can share. It takes about a minute." },
+      "a": "tokenwrapped is a free, open-source “Wrapped” for AI coding agents. It reads the chat logs that Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode already keep on your computer, counts your {year} tokens, models, active days, streaks and busiest hours, and turns them into a short story you can share. It takes about a minute." },
     { "id": "how", "group": "The basics", "q": "How do I make my AI Wrapped?",
       "a": "Copy the prompt “Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md” and paste it into Claude Code, Codex or Cursor on your computer. Your agent runs the tool and writes your story. From a terminal, run npx https://tokenwrapped.com/cli instead." },
     { "id": "which", "group": "The basics", "q": "Is there a Claude Code Wrapped, Codex Wrapped or Cursor Wrapped?",
-      "a": "Yes: tokenwrapped covers all of them in one wrap. It adds up your tokens across Claude Code, Codex, Cursor, Gemini CLI and Antigravity, shows which agent you used most and which models (Claude, GPT, Gemini and others) did the work." },
+      "a": "Yes: tokenwrapped covers all of them in one wrap. It adds up your tokens across Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode, shows which agent you used most and which models (Claude, GPT, Gemini and others) did the work." },
     { "id": "official", "group": "The basics", "q": "How is it different from the year-in-review inside the Claude or ChatGPT apps?",
       "a": "Recaps built into the Claude and ChatGPT apps look at conversations in those apps. tokenwrapped reads the coding-agent logs on your own computer and puts every agent into one story. It is an independent project, not affiliated with Anthropic, OpenAI, Cursor or Google." },
     { "id": "chatgpt", "group": "The basics", "q": "Does it include my ChatGPT or claude.ai chats?",
@@ -40,11 +40,11 @@
       "a": "Only a little. Counting is done by a small program on your computer. Writing the story is one request to your own agent, and --no-agent skips that step." },
 
     { "id": "agents", "group": "Agents and setup", "q": "Which AI coding agents does it support?",
-      "a": "Claude Code, Codex (CLI and app), Cursor, Gemini CLI and Antigravity. It reads each one’s local history on the computer you run it on. Agents you don’t use are simply skipped." },
+      "a": "Claude Code, Codex (CLI and app), Cursor, Gemini CLI, Antigravity and OpenCode. It reads each one’s local history on the computer you run it on. Agents you don’t use are simply skipped." },
     { "id": "needs", "group": "Agents and setup", "q": "What do I need to run it?",
       "a": "Node 22 or newer and at least one of the supported agents on that computer. It is built and tested on macOS and reads the same history folders on Linux and Windows." },
     { "id": "machines", "group": "Agents and setup", "q": "Can I combine two computers?",
-      "a": "Not yet. Each tokenwrapped counts only the computer it runs on, because it reads the Claude Code, Codex, Cursor, Gemini CLI and Antigravity logs stored on that machine and nothing is synced to a server. If you code on a laptop and a desktop, run it on each one and you get two wraps, each with its own total and receipt. To publish both, give each its own link, for example --handle alex-laptop and --handle alex-desktop. Your agents’ usage dashboards can show a bigger number than either wrap, because they count every device on your account." },
+      "a": "Not yet. Each tokenwrapped counts only the computer it runs on, because it reads the Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode logs stored on that machine and nothing is synced to a server. If you code on a laptop and a desktop, run it on each one and you get two wraps, each with its own total and receipt. To publish both, give each its own link, for example --handle alex-laptop and --handle alex-desktop. Your agents’ usage dashboards can show a bigger number than either wrap, because they count every device on your account." },
 
     { "id": "year", "group": "Any time of year", "q": "Can I make a wrap for {prev} or another year?",
       "a": "Yes: ask your agent for your {prev} tokenwrapped, or add --year {prev} in the terminal. It can only count logs your agents still keep, so older years are often partial." },

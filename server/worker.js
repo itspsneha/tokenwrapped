@@ -22,7 +22,7 @@ const CLI_VERSION = BUILD.version;                 // set from package.json by s
 const SITE_UPDATED = BUILD.date;                   // release date: landing "updated" line, sitemap lastmod
 const CLI_TARBALL = (v) => `yearintokens-${v}.tgz`;
 const SLUG = /^[a-z0-9-]{4,60}$/;
-const RESERVED = new Set(["llms", "sitemap", "faq", "claude-code-wrapped", "codex-wrapped", "cursor-wrapped", "antigravity-wrapped", "api", "demo", "about", "privacy", "admin", "www", "static", "assets", "favicon.ico", "robots.txt", "cli", "skill"]);
+const RESERVED = new Set(["llms", "sitemap", "faq", "claude-code-wrapped", "codex-wrapped", "cursor-wrapped", "antigravity-wrapped", "opencode-wrapped", "api", "demo", "about", "privacy", "admin", "www", "static", "assets", "favicon.ico", "robots.txt", "cli", "skill"]);
 
 const csp = (frameAncestors) => [
   "default-src 'none'",
@@ -65,9 +65,9 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const FAQ_BY_ID = Object.fromEntries(FAQ.faq.map((f) => [f.id, f]));
 const HOME = {
   title: "tokenwrapped — AI Wrapped {year} for Claude Code, Codex and Cursor",
-  description: "Free, open-source Wrapped for AI coding agents: see your {year} tokens, top models, streaks and busiest hours from Claude Code, Codex, Cursor and Gemini CLI as a story you can share. Paste one prompt; nothing is uploaded.",
+  description: "Free, open-source Wrapped for AI coding agents: see your {year} tokens, top models, streaks and busiest hours from Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode as a story you can share. Paste one prompt; nothing is uploaded.",
   h1: "Your year with AI, <em>wrapped.</em>",
-  lede: "tokenwrapped is a free, open-source Wrapped for Claude Code, Codex, Cursor, Gemini CLI and Antigravity: your {year} token total, top models, streaks and busiest hours, as a short story you can share in about a minute.",
+  lede: "tokenwrapped is a free, open-source Wrapped for Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode: your {year} token total, top models, streaks and busiest hours, as a short story you can share in about a minute.",
 };
 const pageCache = new Map();
 function renderPage(slug, year) {

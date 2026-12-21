@@ -28,9 +28,10 @@
         "Claude Code Wrapped",
         "Codex Wrapped",
         "Cursor Wrapped",
+        "OpenCode Wrapped",
         "Token Wrapped"
       ],
-      "description": "A free, open-source year-in-review for AI coding agents: total tokens, models, streaks and busiest hours from Claude Code, Codex, Cursor, Gemini CLI and Antigravity, as a shareable story.",
+      "description": "A free, open-source year-in-review for AI coding agents: total tokens, models, streaks and busiest hours from Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode, as a shareable story.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows",
       "url": "https://tokenwrapped.com/",

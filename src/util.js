@@ -63,6 +63,10 @@ export function providerOf(model) {
   if (/qwen/.test(model)) return "Alibaba";
   if (/llama/.test(model)) return "Meta";
   if (/mistral|codestral|devstral/.test(model)) return "Mistral";
+  if (/nemotron/.test(model)) return "NVIDIA";        // common on OpenCode's free tier
+  if (/glm/.test(model)) return "Zhipu";
+  if (/kimi/.test(model)) return "Moonshot";
+  if (/granite/.test(model)) return "IBM";
   if (/composer|cursor/.test(model)) return "Cursor";
   return "Other";
 }
@@ -76,6 +80,8 @@ export function prettyModel(m) {
     const prev = out[out.length - 1];
     if (/^\d+$/.test(p) && prev && /\d$/.test(prev) && p.length <= 2) out[out.length - 1] = `${prev}.${p}`;
     else if (/^gpt$/i.test(p)) out.push("GPT");
+    else if (/^deepseek$/i.test(p)) out.push("DeepSeek");
+    else if (/^glm$/i.test(p)) out.push("GLM");
     else if (/^\d/.test(p) && prev === "GPT") out[out.length - 1] = `GPT-${p}`;
     else out.push(p.charAt(0).toUpperCase() + p.slice(1));
   }
