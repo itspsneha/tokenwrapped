@@ -1,6 +1,6 @@
 # tokenwrapped
 
-Your year in tokens: a free, open-source Wrapped (year in review) for every AI coding agent you use: Claude Code, Codex, Cursor, Gemini CLI and Antigravity. Total tokens, top models, streaks and busiest hours, as a story you can share. **[tokenwrapped.com](https://tokenwrapped.com)** · [example](https://tokenwrapped.com/demo)
+Your year in tokens: a free, open-source Wrapped (year in review) for every AI coding agent you use: Claude Code, Codex, Cursor, Gemini CLI, Antigravity and OpenCode. Total tokens, top models, streaks and busiest hours, as a story you can share. **[tokenwrapped.com](https://tokenwrapped.com)** · [example](https://tokenwrapped.com/demo)
 
 ```sh
 npx https://tokenwrapped.com/cli            # scan local transcripts → your agent writes the story → wrapped.html
@@ -21,7 +21,7 @@ Needs Node 22.13 or newer. No dependencies. Works on phones and desktop: the sto
 ```
  your machine                                                        tokenwrapped.com
 ┌──────────────────────────────────────────────────────────────┐    ┌───────────────────────┐
-│ 1. collect   ~/.claude  ~/.codex  Cursor  ~/.gemini           │    │ Cloudflare Worker + KV │
+│ 1. collect   ~/.claude  ~/.codex  Cursor  ~/.gemini  OpenCode │    │ Cloudflare Worker + KV │
 │              ↓ (exact counts, computed in code)               │    │                       │
 │ 2. stats     tokens · models · days · hours · tools · projects │    │ validate (allow-list)  │
 │              ↓                                                │    │ store JSON             │
@@ -46,6 +46,7 @@ Needs Node 22.13 or newer. No dependencies. Works on phones and desktop: the sto
 | Cursor | `globalStorage/state.vscdb` (SQLite) | per-bubble `tokenCount`, composer model, prompts |
 | Gemini CLI | `~/.gemini/tmp/*/chats/session-*.json` | per-message tokens, model, tools |
 | Antigravity | `~/.gemini/antigravity-cli/conversations/*.db` | sessions + steps (token protobuf not decoded yet) |
+| OpenCode | `~/.local/share/opencode/opencode.db` (SQLite) | per-reply tokens (reasoning counted in output), models, tools, prompts; provider-prefixed and free-tier ids merged |
 
 > Claude Code deletes transcripts after 30 days by default. Set `"cleanupPeriodDays": 400` in `~/.claude/settings.json` to keep a full year.
 

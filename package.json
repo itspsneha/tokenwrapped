@@ -1,7 +1,7 @@
 {
   "name": "yearintokens",
   "version": "0.2.6",
-  "description": "Your year in tokens: a Wrapped for every AI agent you use (Claude Code, Codex, Cursor, Gemini, Antigravity). Share it on tokenwrapped.com.",
+  "description": "Your year in tokens: a Wrapped for every AI agent you use (Claude Code, Codex, Cursor, Gemini, Antigravity, OpenCode). Share it on tokenwrapped.com.",
   "type": "module",
   "bin": {
     "yearintokens": "bin/tokenwrapped.js",
@@ -43,7 +43,8 @@
     "token-usage",
     "year-in-review",
     "ai-agents",
-    "cli"
+    "cli",
+    "opencode"
   ],
   "scripts": {
     "test": "node --expose-gc --test test/*.test.js"

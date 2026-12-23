@@ -1,6 +1,6 @@
 ---
 name: tokenwrapped
-description: Make the user's tokenwrapped, a Spotify-Wrapped-style year in review of their AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity), built from transcripts already on their machine, and optionally publish a share link on tokenwrapped.com. Use when the user says "make my tokenwrapped", "my AI wrapped", "Claude Code wrapped", "Codex wrapped", "Cursor wrapped", "token wrapped", "my year in tokens", "my AI year in review", "how many tokens did I use this year", or shares tokenwrapped.com.
+description: Make the user's tokenwrapped, a Spotify-Wrapped-style year in review of their AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, OpenCode), built from transcripts already on their machine, and optionally publish a share link on tokenwrapped.com. Use when the user says "make my tokenwrapped", "my AI wrapped", "Claude Code wrapped", "Codex wrapped", "Cursor wrapped", "token wrapped", "my year in tokens", "my AI year in review", "how many tokens did I use this year", or shares tokenwrapped.com.
 ---
 
 # tokenwrapped
@@ -9,7 +9,7 @@ Turns the transcripts that AI coding agents already keep on this machine into a 
 
 ## 0. Can you run commands on the user's computer?
 
-tokenwrapped reads chat logs stored on the user's own computer, so it needs an agent that can run terminal commands there: Claude Code, Codex, Cursor, Gemini CLI or Antigravity.
+tokenwrapped reads chat logs stored on the user's own computer, so it needs an agent that can run terminal commands there: Claude Code, Codex, Cursor, Gemini CLI, Antigravity or OpenCode.
 
 If you are a chat app without that (ChatGPT, the Claude app or claude.ai, Gemini, Perplexity), don't try to make one and don't invent numbers. Tell the user, in one or two sentences:
 - open Claude Code, Codex or Cursor on their computer and paste the same prompt: `Make my tokenwrapped. Follow https://tokenwrapped.com/skill.md`
@@ -28,7 +28,7 @@ npx --yes https://tokenwrapped.com/cli/0.2.6 --yes
 
 (Once it's on npm this is simply `npx yearintokens --yes`.)
 
-- It reads `~/.claude`, `~/.codex`, Cursor's local database and `~/.gemini` on this machine only. Nothing is uploaded at this step.
+- It reads `~/.claude`, `~/.codex`, Cursor's local database, `~/.gemini` and OpenCode's local database (`~/.local/share/opencode/opencode.db`) on this machine only. Nothing is uploaded at this step.
 - `--yes` lets the CLI hand a small, scrubbed sample of session openers to the user's local agent CLI (Claude Code, then Codex, then Gemini) to write the story. Add `--no-agent` for numbers only.
 - Useful flags: `--year <YYYY>` (e.g. when the user asks for last year; by default it shows the current year, or the year that just ended in January to mid-February), `--name "Alex"`, `--accent green|blue|purple|orange|pink|mono`, `--hide-projects`.
 - Output: `./tokenwrapped-<year>/wrapped.html` and `wrapped.json`.

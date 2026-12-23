@@ -8,6 +8,7 @@ import * as claude from "../src/collectors/claude.js";
 import * as codex from "../src/collectors/codex.js";
 import * as cursor from "../src/collectors/cursor.js";
 import * as gemini from "../src/collectors/gemini.js";
+import * as opencode from "../src/collectors/opencode.js";
 import { pickAgent, buildPrompt, generateInsights, applyHidden } from "../src/insights.js";
 import { render } from "../src/render.js";
 import { demoPayload } from "../src/demo.js";
@@ -109,7 +110,7 @@ async function build() {
 
   const agg = new Aggregator(year);
   let claudeFound = false;
-  for (const col of [claude, codex, cursor, gemini]) {
+  for (const col of [claude, codex, cursor, gemini, opencode]) {
     const t = Date.now();
     process.stdout.write(`  ${dim("reading")} ${col.label.padEnd(22)}`);
     try {
